@@ -8,7 +8,7 @@ Parcel Composer: a tool to build Bpost (Belgian postal) parcel batches from an a
 
 ## Commands
 
-Backend (Gradle, JDK 17, Kotlin 1.7.21):
+Backend (Gradle, JDK 25, Kotlin 2.5.0, Quarkus 4.0, Gradle 9.9):
 - `./gradlew quarkusDev` — dev mode; Quinoa also starts the webui dev server (port 3000) and proxies to it. Dev UI at http://localhost:8080/q/dev/
 - `./gradlew build` — full build (also builds the webui via Quinoa, installing Node 16.17.0) and runs tests; this is what CI runs
 - `./gradlew test` — backend tests only

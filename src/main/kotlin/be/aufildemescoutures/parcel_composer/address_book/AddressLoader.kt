@@ -10,10 +10,10 @@ import kotlinx.serialization.json.jsonObject
 import org.jboss.logging.Logger
 import org.jboss.resteasy.reactive.RestForm
 import java.io.File
-import javax.enterprise.inject.Default
-import javax.inject.Inject
-import javax.ws.rs.*
-import javax.ws.rs.core.MediaType
+import jakarta.enterprise.inject.Default
+import jakarta.inject.Inject
+import jakarta.ws.rs.*
+import jakarta.ws.rs.core.MediaType
 
 @kotlinx.serialization.Serializable
 data class LoadingResult(val addressesAdded:Set<Address>, val errors: List<String>)

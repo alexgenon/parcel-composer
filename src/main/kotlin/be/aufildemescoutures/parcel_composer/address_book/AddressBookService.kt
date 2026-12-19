@@ -3,10 +3,10 @@ package be.aufildemescoutures.parcel_composer.address_book
 import be.aufildemescoutures.parcel_composer.user.UserId
 import be.aufildemescoutures.parcel_composer.user.UserService
 import org.jboss.logging.Logger
-import javax.enterprise.context.ApplicationScoped
-import javax.enterprise.inject.Default
-import javax.inject.Inject
-import javax.transaction.Transactional
+import jakarta.enterprise.context.ApplicationScoped
+import jakarta.enterprise.inject.Default
+import jakarta.inject.Inject
+import jakarta.transaction.Transactional
 
 @ApplicationScoped
 @Transactional

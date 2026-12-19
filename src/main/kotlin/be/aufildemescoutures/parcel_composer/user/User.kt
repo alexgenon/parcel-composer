@@ -1,7 +1,7 @@
 package be.aufildemescoutures.parcel_composer.user
 
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheEntity
-import javax.persistence.Entity
+import jakarta.persistence.Entity
 
 @kotlinx.serialization.Serializable
 data class UserId(val id:String)

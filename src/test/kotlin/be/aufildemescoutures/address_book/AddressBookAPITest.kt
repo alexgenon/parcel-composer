@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Order
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestMethodOrder
 import java.time.Instant
-import javax.ws.rs.core.MediaType
+import jakarta.ws.rs.core.MediaType
 
 @QuarkusTest
 @TestSecurity(user = "testUser")

@@ -4,15 +4,15 @@ import be.aufildemescoutures.parcel_composer.user.UserId
 import io.quarkus.security.Authenticated
 import io.quarkus.security.identity.SecurityIdentity
 import org.jboss.logging.Logger
-import javax.enterprise.inject.Default
-import javax.inject.Inject
-import javax.ws.rs.DELETE
-import javax.ws.rs.GET
-import javax.ws.rs.POST
-import javax.ws.rs.Path
-import javax.ws.rs.PathParam
-import javax.ws.rs.Produces
-import javax.ws.rs.core.MediaType
+import jakarta.enterprise.inject.Default
+import jakarta.inject.Inject
+import jakarta.ws.rs.DELETE
+import jakarta.ws.rs.GET
+import jakarta.ws.rs.POST
+import jakarta.ws.rs.Path
+import jakarta.ws.rs.PathParam
+import jakarta.ws.rs.Produces
+import jakarta.ws.rs.core.MediaType
 
 @Path("/address-book")
 @Authenticated

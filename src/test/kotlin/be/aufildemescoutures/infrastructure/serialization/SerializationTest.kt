@@ -8,9 +8,9 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.jsonObject
 import org.jboss.logging.Logger
+import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.assertAll
 
 class AddressSerializationTest {
 
@@ -20,7 +20,7 @@ class AddressSerializationTest {
         val dummyAddress = DummyAddresses.dummyAddress()
         val serDeserAddress = Json.decodeFromString<Address>(Json.encodeToString(dummyAddress))
 
-        assertAll("Serialization then Deserialization did not altered the object", {
+        Assertions.assertAll("Serialization then Deserialization did not altered the object", {
             assertEquals(dummyAddress.originalString,serDeserAddress.originalString)
             assertEquals(dummyAddress.creationTimestamp?.toEpochMilli(),serDeserAddress.creationTimestamp?.toEpochMilli())
             assertEquals(dummyAddress.postcode,serDeserAddress.postcode)
