@@ -3,8 +3,6 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
-import {AuthProvider} from "react-oidc-context";
-import {oidcConfig} from "./app/oidc";
 
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -23,9 +21,7 @@ const root = ReactDOM.createRoot(
 
 root.render(
   <React.StrictMode>
-      <AuthProvider {...oidcConfig}>
-        <App />
-      </AuthProvider>
+      <App />
   </React.StrictMode>
 );
 

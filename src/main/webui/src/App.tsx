@@ -7,7 +7,7 @@ import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import MenuBar from "./MenuBar";
 import AddressBook from "./AddressBook/AddressBook";
 import CustomerOnMap from "./CustomerOnMap/CustomerOnMap";
-import {AuthContextProps, useAuth} from "react-oidc-context";
+import {useGetMeQuery} from "./User/UserApi";
 
 export type ApplicationScreens = { name: string, path: string, element: React.ReactNode, displayOnMenu: boolean, default: boolean }
 
@@ -33,52 +33,33 @@ const screens: ApplicationScreens[] = [{
 
 
 function App() {
-    const auth = useAuth();
-    console.log("auth: ");
-    console.log(auth);
-    switch (auth.activeNavigator) {
-        case "signinSilent":
-            return <div>Signing you in...</div>;
-        case "signoutRedirect":
-            return <div>Signing you out...</div>;
-    }
-
-    if (auth.isLoading) {
-        return <div>Loading...</div>;
-    }
-
-    if (auth.error) {
-        return <div>Oops... {auth.error.message}</div>;
-    }
-
-
-        return (
-            <Provider store={store}>
-                <BrowserRouter>
-                    <Routes>
-                        <Route path="/" element={<AppLayout screens={screens} auth={auth}/>}>
-                            {screens.map(screen => {
-                                if (screen.default) {
-                                    return (<Route key={screen.path} index element={screen.element}/>);
-                                } else {
-                                    return (<Route key={screen.path} path={screen.path} element={screen.element}/>);
-                                }
-                            })}
-                        </Route>
-                    </Routes>
-                </BrowserRouter>
-            </Provider>
-        );
+    return (
+        <Provider store={store}>
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/" element={<AppLayout screens={screens}/>}>
+                        {screens.map(screen => {
+                            if (screen.default) {
+                                return (<Route key={screen.path} index element={screen.element}/>);
+                            } else {
+                                return (<Route key={screen.path} path={screen.path} element={screen.element}/>);
+                            }
+                        })}
+                    </Route>
+                </Routes>
+            </BrowserRouter>
+        </Provider>
+    );
 }
 
 interface AppLayoutProps {
-    screens: ApplicationScreens[],
-    auth: AuthContextProps
+    screens: ApplicationScreens[]
 }
 
-function AppLayout({screens, auth}: AppLayoutProps) {
+function AppLayout({screens}: AppLayoutProps) {
+    const {data: me} = useGetMeQuery();
     return (<>
-            <MenuBar screens={screens} loggedInUser={auth.user?.profile.given_name} loginCallback={auth.signinRedirect} logoutCallback={auth.signoutRedirect}/>
+            <MenuBar screens={screens} loggedInUser={me?.givenName ?? me?.name}/>
             <Outlet/>
         </>
     );

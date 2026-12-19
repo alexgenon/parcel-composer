@@ -7,11 +7,9 @@ import {Link} from "react-router-dom";
 interface MenuBarProps {
     screens: ApplicationScreens[]
     loggedInUser?: string
-    loginCallback: () => void
-    logoutCallback: () => void
 }
 
-function MenuBar({screens,loggedInUser,loginCallback,logoutCallback}: MenuBarProps) {
+function MenuBar({screens, loggedInUser}: MenuBarProps) {
     const menuBarStyle = {
         textDecoration: "none",
         underline: "none",
@@ -58,7 +56,7 @@ function MenuBar({screens,loggedInUser,loginCallback,logoutCallback}: MenuBarPro
                             })
                         }
                     </Box>
-                    <Box><Button sx={menuBarStyle} onClick={loggedInUser?logoutCallback:loginCallback}> {loggedInUser??"Click to login"}</Button></Box>
+                    <Box><Button sx={menuBarStyle} href="/api/logout">{loggedInUser ? `${loggedInUser} (logout)` : "Logout"}</Button></Box>
                 </Toolbar>
             </AppBar>
         </nav>
