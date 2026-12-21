@@ -21,12 +21,15 @@ Frontend (run from `src/main/webui/`, a CRA-style ejected webpack/jest setup):
 ## Architecture
 
 - **Backend** (`src/main/kotlin/be/aufildemescoutures/parcel_composer/`), organised by feature:
-  - `address_book/` — `Address`/`AddressBook` (Panache-Kotlin entities on MariaDB), `AddressBookApi` (REST `/address-book`, `@Authenticated`), `AddressBookService` (transactional logic), `AddressLoader` (`/address-loader`, bulk import with `TRUNCATE_AND_LOAD` / `MERGE` strategies).
+  - `address_book/` — `Address`/`AddressBook` (Panache-Kotlin entities on MariaDB), `AddressDto` (the API model, with entity mappers), `AddressBookApi` (REST `/address-book`, `@Authenticated`), `AddressBookService` (transactional logic), `AddressLoader` (`/address-loader`, bulk import with `TRUNCATE_AND_LOAD` / `MERGE` strategies).
   - `user/` — `UserId` derived from the OIDC principal name; every address-book operation is scoped per user.
-  - `infrastructure/` — `BpostApi` (exposes the configured default sender header CSV line), `serialization/` (kotlinx `Instant` serializer).
+  - `infrastructure/` — `BpostApi` (exposes the configured default sender header CSV line).
   - All REST endpoints are under the `/api/` prefix (`quarkus.resteasy-reactive.path`).
 - **Frontend** (`src/main/webui/src/`): React 18 + MUI + Redux Toolkit. `app/parcelComposerApi.ts` is the single RTK Query API (base URL `/api/`, attaches the OIDC bearer token from `app/oidc.tsx`); feature folders (`Address/`, `AddressBook/`, `Parcel/`) inject endpoints into it. `Parcel/ParcelBasketSlice.ts` holds the parcel basket. `Adapters/ToBpostCSV.ts` generates the Bpost CSV client-side (must be ISO-8859-1 encoded, with the sender header from `/api/bpost/sender_header`).
-- The `Address` model is defined twice (Kotlin `Address.kt` and TS `Address/Address.ts`) and connected only by JSON serialization — keep both in sync when adding/changing fields (a past bug came from them diverging).
+- **API contract (OpenAPI, code-first):** the API speaks DTOs (`AddressDto`, `LoadingResultDto`, `UserInfo`), never JPA entities. SmallRye OpenAPI generates the spec from them; it is committed as `src/main/openapi/openapi.yaml`, and the frontend types in `src/main/webui/src/app/api-types.ts` are generated from it (`Address.ts`, `UserApi.ts`, `AddressLoaderApi.ts` only alias them). Three guards: `OpenApiContractTest` (generated spec == committed spec), the `OpenApiContract.validator` RestAssured filter in API tests (real requests/responses match the spec), and a CI step (committed TS types == what the spec generates). After changing a DTO or endpoint:
+  1. `UPDATE_OPENAPI_CONTRACT=true ./gradlew test --tests "be.aufildemescoutures.OpenApiContractTest"` (review the spec diff: it is the API change)
+  2. `cd src/main/webui && npm run gen:api`, then fix whatever `tsc` reports
+- Gotchas: the spec is generated from Java types, not from kotlinx.serialization (the actual serializer), so declare what the scanner cannot infer (e.g. `@APIResponse` for `@ResponseStatus(201)`, the `mp.openapi.schema.kotlin.time.Instant` mapping). `/q/openapi` is behind the global authenticated policy.
 
 ## Configuration notes
 

@@ -41,3 +41,14 @@ jobs:
       - name: Build
         run: ./gradlew build --info --stacktrace
 
+      # The backend half of the contract check runs inside the build (OpenApiContractTest).
+      # This is the frontend half: the committed TS types must be what the committed spec generates.
+      # node_modules is already there: Quinoa ran npm install during the build.
+      - name: Check frontend API types match the OpenAPI contract
+        working-directory: src/main/webui
+        run: |
+          npm run gen:api
+          git diff --exit-code -- src/app/api-types.ts || {
+            echo "::error file=src/main/webui/src/app/api-types.ts::Out of date with src/main/openapi/openapi.yaml: run 'npm run gen:api' in src/main/webui and commit the result"
+            exit 1
+          }

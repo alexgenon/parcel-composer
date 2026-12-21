@@ -36,9 +36,10 @@ class AddressBookService {
         this.addAddresses(addressBook,addresses)
     }
 
-    fun newAddress(userId:UserId, address: Address) {
+    /** Returns the persisted address; its generated fields (creationTimestamp) are filled once the transaction commits. */
+    fun newAddress(userId:UserId, address: Address): Address {
         LOG.info("Adding address $address to $userId address book")
-        AddressBook.findByUser(userId).newAddress(address)
+        return AddressBook.findByUser(userId).newAddress(address)
     }
 
     fun removeAddress(userId:UserId, businessId:String){

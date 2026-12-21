@@ -2,9 +2,10 @@ package be.aufildemescoutures.parcel_composer.address_book
 
 import be.aufildemescoutures.parcel_composer.user.UserId
 import io.quarkus.security.identity.SecurityIdentity
-import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import org.jboss.logging.Logger
@@ -15,7 +16,7 @@ import jakarta.inject.Inject
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 
-@kotlinx.serialization.Serializable
+/** Internal result of parsing an upload; exposed through the API as [LoadingResultDto]. */
 data class LoadingResult(val addressesAdded:Set<Address>, val errors: List<String>)
 
 @Path("/address-loader")
@@ -23,6 +24,7 @@ class AddressLoader {
     enum class LoadingStrategy { TRUNCATE_AND_LOAD, MERGE }
 
     private val LOG = Logger.getLogger(javaClass)
+    private val importJson = Json { ignoreUnknownKeys = true }
 
     @Inject
     @field:Default
@@ -38,10 +40,10 @@ class AddressLoader {
         @RestForm file:File,
         @RestForm("loading_strategy") @DefaultValue("TRUNCATE_AND_LOAD") loadingStrategy: LoadingStrategy,
         @RestForm("legacy_format") legacyFormat: Boolean,
-    ): LoadingResult {
+    ): LoadingResultDto {
         val addressesString = file.readText();
         val loadingResult = if (!legacyFormat) {
-            LoadingResult(Json.decodeFromString(addressesString), emptyList())
+            LoadingResult(decodeCurrentFormat(addressesString), emptyList())
         } else {
             decodeLegacyFormat(addressesString)
         }
@@ -52,9 +54,20 @@ class AddressLoader {
                 addressService.addAddresses(getUserId(),loadingResult.addressesAdded)
             }
         }
-        return loadingResult
-
+        return LoadingResultDto(loadingResult.addressesAdded.map(Address::toDto).toSet(), loadingResult.errors)
     }
+
+    /**
+     * An upload is a JSON array of addresses as the API returns them. The file may be older than the current
+     * contract, so this is lenient: unknown keys (e.g. the former `id` / `addressBook`) are ignored, and
+     * `creationTimestamp` is dropped because the database sets it anyway (older files have it as epoch millis,
+     * which the current ISO-8601 field would reject).
+     */
+    private fun decodeCurrentFormat(addressesString: String): Set<Address> =
+        Json.parseToJsonElement(addressesString).jsonArray
+            .map { JsonObject(it.jsonObject - "creationTimestamp") }
+            .map { importJson.decodeFromJsonElement<AddressDto>(it).toEntity() }
+            .toSet()
 
 
     /**

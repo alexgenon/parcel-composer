@@ -1,0 +1,237 @@
+---
+components:
+  schemas:
+    Address:
+      required:
+      - businessId
+      - originalString
+      - firstName
+      - lastName
+      - street
+      - streetNb
+      - postboxLetter
+      - city
+      - postcode
+      type: object
+      properties:
+        businessId:
+          type: string
+        originalString:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        street:
+          type: string
+        streetNb:
+          type: string
+        postboxLetter:
+          type: string
+        city:
+          type: string
+        postcode:
+          format: int32
+          type: integer
+        email:
+          type: string
+          nullable: true
+        creationTimestamp:
+          type: string
+          allOf:
+          - $ref: "#/components/schemas/Instant"
+          readOnly: true
+          nullable: true
+    Instant:
+      format: date-time
+      type: string
+    LoadingResult:
+      required:
+      - addressesAdded
+      - errors
+      type: object
+      properties:
+        addressesAdded:
+          uniqueItems: true
+          type: array
+          items:
+            $ref: "#/components/schemas/Address"
+        errors:
+          type: array
+          items:
+            type: string
+    LoadingStrategy:
+      enum:
+      - TRUNCATE_AND_LOAD
+      - MERGE
+      type: string
+    UserInfo:
+      required:
+      - name
+      - givenName
+      - email
+      type: object
+      properties:
+        name:
+          type: string
+          nullable: true
+        givenName:
+          type: string
+          nullable: true
+        email:
+          type: string
+          nullable: true
+  securitySchemes:
+    SecurityScheme:
+      type: openIdConnect
+      openIdConnectUrl: https://accounts.google.com//.well-known/openid-configuration
+      description: Authentication
+openapi: 3.0.3
+paths:
+  /api/address-book:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Address"
+        required: true
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Address"
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+        "400":
+          description: Bad Request
+      summary: New Address
+      tags:
+      - Address Book Api
+      security:
+      - SecurityScheme: []
+    get:
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                uniqueItems: true
+                type: array
+                items:
+                  $ref: "#/components/schemas/Address"
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      summary: Get All Addresses
+      tags:
+      - Address Book Api
+      security:
+      - SecurityScheme: []
+  /api/address-book/{id}:
+    delete:
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      summary: Remove Address
+      tags:
+      - Address Book Api
+      security:
+      - SecurityScheme: []
+  /api/address-loader:
+    post:
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              required:
+              - file
+              - loading_strategy
+              - legacy_format
+              type: object
+              properties:
+                file:
+                  format: binary
+                  type: string
+                loading_strategy:
+                  default: TRUNCATE_AND_LOAD
+                  allOf:
+                  - $ref: "#/components/schemas/LoadingStrategy"
+                legacy_format:
+                  type: boolean
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoadingResult"
+      summary: Load From Local File
+      tags:
+      - Address Loader
+  /api/bpost/sender_header:
+    get:
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: string
+      summary: Return Sender Header
+      tags:
+      - Bpost Api
+  /api/logout:
+    get:
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json: {}
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      summary: Logout
+      tags:
+      - Logout Api
+      security:
+      - SecurityScheme: []
+  /api/user/me:
+    get:
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserInfo"
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      summary: Me
+      tags:
+      - User Api
+      security:
+      - SecurityScheme: []
+info:
+  title: Parcel Composer API
+  version: "1"
