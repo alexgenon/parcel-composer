@@ -6,7 +6,7 @@ import io.quarkus.test.junit.QuarkusTest
 import org.jboss.logging.Logger
 import org.junit.jupiter.api.*
 import org.junit.jupiter.api.Assertions.assertEquals
-import javax.inject.Inject
+import jakarta.inject.Inject
 
 @QuarkusTest
 @TestMethodOrder(MethodOrderer.OrderAnnotation::class)
@@ -28,7 +28,7 @@ class AddressBookServiceTest {
         val user123Addresses = addressBookService.getAllAddresses(user123)
         val user456Addresses = addressBookService.getAllAddresses(user456)
 
-        assertAll("Manages multi-users", {
+        Assertions.assertAll("Manages multi-users", {
             assertEquals(1,user123Addresses.size )
             assertEquals(2,user456Addresses.size )
             assertEquals(DummyAddresses.dummyAddress().businessId,user123Addresses.first().businessId)
@@ -43,11 +43,11 @@ class AddressBookServiceTest {
 
         val user123Addresses = addressBookService.getAllAddresses(user123)
         val user456Addresses = addressBookService.getAllAddresses(user456)
-        assertAll("Correctly removes addresses from $user456", {
+        Assertions.assertAll("Correctly removes addresses from $user456", {
             assertEquals(1, user456Addresses.size)
             assertEquals(DummyAddresses.dummyAddress2().businessId, user456Addresses.first().businessId)
         })
-        assertAll("Does not touch $user123", {
+        Assertions.assertAll("Does not touch $user123", {
             assertEquals(1, user123Addresses.size)
         })
     }

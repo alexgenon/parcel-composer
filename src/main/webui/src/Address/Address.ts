@@ -1,15 +1,10 @@
-export interface Address {
-    originalString: string;
-    firstName: string;
-    lastName: string;
-    street: string;
-    streetNb: string;
-    postboxLetter: string;
-    city: string;
-    postcode: number;
-    email: string;
-    businessId: string;
-}
+import {components} from "../app/api-types";
+
+/**
+ * Generated from the backend contract (src/main/openapi/openapi.yaml): do not redefine it here.
+ * To change it, change AddressDto.kt, then regenerate (see CLAUDE.md).
+ */
+export type Address = components["schemas"]["Address"];
 
 export class AddressBuilder {
     originalString: string ;

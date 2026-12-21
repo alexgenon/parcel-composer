@@ -3,11 +3,11 @@ package be.aufildemescoutures.parcel_composer.user
 import io.quarkus.security.Authenticated
 import io.quarkus.security.identity.SecurityIdentity
 import org.eclipse.microprofile.jwt.JsonWebToken
-import javax.inject.Inject
-import javax.ws.rs.GET
-import javax.ws.rs.Path
-import javax.ws.rs.Produces
-import javax.ws.rs.core.MediaType
+import jakarta.inject.Inject
+import jakarta.ws.rs.GET
+import jakarta.ws.rs.Path
+import jakarta.ws.rs.Produces
+import jakarta.ws.rs.core.MediaType
 
 @kotlinx.serialization.Serializable
 data class UserInfo(val name: String?, val givenName: String?, val email: String?)
