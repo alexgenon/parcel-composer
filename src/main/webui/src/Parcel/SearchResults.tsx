@@ -1,4 +1,4 @@
-import {Address} from "../Address/Address";
+import type {Address} from "../Address/Address";
 import {IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText} from "@mui/material";
 import {Add, Delete} from "@mui/icons-material";
 import React from "react";
@@ -17,13 +17,13 @@ function SearchResults({candidateAddresses, addressClicked,removeAddress}: Searc
                     <ListItem key={address.businessId}
                               secondaryAction={
                                   <IconButton arial-label="supprimer l'address"
-                                              onClick={_ => removeAddress(address)}
+                                              onClick={() => removeAddress(address)}
                                   >
                                       <Delete/>
                                   </IconButton>
                               }
                     >
-                        <ListItemButton onClick={_ => addressClicked(address)} aria-label="ajouter l'addresse">
+                        <ListItemButton onClick={() => addressClicked(address)} aria-label="ajouter l'addresse">
                             <ListItemIcon>
                                 <Add/>
                             </ListItemIcon>

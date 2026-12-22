@@ -1,6 +1,6 @@
 import {parcelComposerApi} from "../app/parcelComposerApi";
 
-import {components} from "../app/api-types";
+import type {components} from "../app/api-types";
 
 export type UserInfo = components["schemas"]["UserInfo"]
 

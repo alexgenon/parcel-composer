@@ -3,203 +3,371 @@
  * Do not make direct changes to the file.
  */
 
-
 export interface paths {
-  "/api/address-book": {
-    /** Get All Addresses */
-    get: {
-      responses: {
-        /** @description OK */
-        200: {
-          content: {
-            "application/json": components["schemas"]["Address"][];
-          };
+    "/api/address-book": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        /** @description Not Authorized */
-        401: {
-          content: never;
+        /** Get All Addresses */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Address"][];
+                    };
+                };
+                /** @description Not Authorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not Allowed */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
         };
-        /** @description Not Allowed */
-        403: {
-          content: never;
+        put?: never;
+        /** New Address */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Address"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Address"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not Authorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not Allowed */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
         };
-      };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** New Address */
-    post: {
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["Address"];
+    "/api/address-book/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-      };
-      responses: {
-        /** @description Created */
-        201: {
-          content: {
-            "application/json": components["schemas"]["Address"];
-          };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Address */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not Authorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not Allowed */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
         };
-        /** @description Bad Request */
-        400: {
-          content: never;
-        };
-        /** @description Not Authorized */
-        401: {
-          content: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          content: never;
-        };
-      };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-  };
-  "/api/address-book/{id}": {
-    /** Remove Address */
-    delete: {
-      parameters: {
-        path: {
-          id: string;
+    "/api/address-loader": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-      };
-      responses: {
-        /** @description No Content */
-        204: {
-          content: never;
+        get?: never;
+        put?: never;
+        /** Load From Local File */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "multipart/form-data": {
+                        /** Format: binary */
+                        file: string;
+                        /** @default TRUNCATE_AND_LOAD */
+                        loading_strategy: components["schemas"]["LoadingStrategy"];
+                        legacy_format: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LoadingResult"];
+                    };
+                };
+            };
         };
-        /** @description Not Authorized */
-        401: {
-          content: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          content: never;
-        };
-      };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-  };
-  "/api/address-loader": {
-    /** Load From Local File */
-    post: {
-      requestBody: {
-        content: {
-          "multipart/form-data": {
-            /** Format: binary */
-            file: string;
-            /** @default TRUNCATE_AND_LOAD */
-            loading_strategy: components["schemas"]["LoadingStrategy"];
-            legacy_format: boolean;
-          };
+    "/api/bpost/sender_header": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          content: {
-            "application/json": components["schemas"]["LoadingResult"];
-          };
+        /** Return Sender Header */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": string;
+                    };
+                };
+            };
         };
-      };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-  };
-  "/api/bpost/sender_header": {
-    /** Return Sender Header */
-    get: {
-      responses: {
-        /** @description OK */
-        200: {
-          content: {
-            "text/plain": string;
-          };
+    "/api/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-      };
+        /** Logout */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": unknown;
+                    };
+                };
+                /** @description Not Authorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not Allowed */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-  };
-  "/api/logout": {
-    /** Logout */
-    get: {
-      responses: {
-        /** @description OK */
-        200: {
-          content: {
-            "application/json": unknown;
-          };
+    "/api/user/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        /** @description Not Authorized */
-        401: {
-          content: never;
+        /** Me */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserInfo"];
+                    };
+                };
+                /** @description Not Authorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not Allowed */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
         };
-        /** @description Not Allowed */
-        403: {
-          content: never;
-        };
-      };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-  };
-  "/api/user/me": {
-    /** Me */
-    get: {
-      responses: {
-        /** @description OK */
-        200: {
-          content: {
-            "application/json": components["schemas"]["UserInfo"];
-          };
-        };
-        /** @description Not Authorized */
-        401: {
-          content: never;
-        };
-        /** @description Not Allowed */
-        403: {
-          content: never;
-        };
-      };
-    };
-  };
 }
-
 export type webhooks = Record<string, never>;
-
 export interface components {
-  schemas: {
-    Address: {
-      businessId: string;
-      originalString: string;
-      firstName: string;
-      lastName: string;
-      street: string;
-      streetNb: string;
-      postboxLetter: string;
-      city: string;
-      /** Format: int32 */
-      postcode: number;
-      email?: string | null;
-      creationTimestamp?: string | null;
+    schemas: {
+        Address: {
+            businessId: string;
+            originalString: string;
+            firstName: string;
+            lastName: string;
+            street: string;
+            streetNb: string;
+            postboxLetter: string;
+            city: string;
+            /** Format: int32 */
+            postcode: number;
+            email?: string | null;
+            readonly creationTimestamp?: (string & components["schemas"]["Instant"]) | null;
+        };
+        /** Format: date-time */
+        Instant: string;
+        LoadingResult: {
+            addressesAdded: components["schemas"]["Address"][];
+            errors: string[];
+        };
+        /** @enum {string} */
+        LoadingStrategy: "TRUNCATE_AND_LOAD" | "MERGE";
+        UserInfo: {
+            name: string | null;
+            givenName: string | null;
+            email: string | null;
+        };
     };
-    /** Format: date-time */
-    Instant: string;
-    LoadingResult: {
-      addressesAdded: components["schemas"]["Address"][];
-      errors: string[];
-    };
-    /** @enum {string} */
-    LoadingStrategy: "TRUNCATE_AND_LOAD" | "MERGE";
-    UserInfo: {
-      name: string | null;
-      givenName: string | null;
-      email: string | null;
-    };
-  };
-  responses: never;
-  parameters: never;
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
-
 export type $defs = Record<string, never>;
-
-export type external = Record<string, never>;
-
 export type operations = Record<string, never>;

@@ -1,8 +1,8 @@
-import {Address} from "../Address/Address";
+import type {Address} from "../Address/Address";
 import React from "react";
 import {Button, Card, CardActions, CardContent, Typography} from "@mui/material";
 import {DeleteOutlined} from "@mui/icons-material";
-import Grid from "@mui/material/Unstable_Grid2";
+import Grid from "@mui/material/Grid";
 
 export interface BasketProps {
     basket: Address[];
@@ -12,7 +12,7 @@ export interface BasketProps {
 function basketToCards(basket: Address[], removeAction: (address: Address) => void) {
     return basket.map(address => {
         return (
-            <Grid xs={4} md={3} lg={2} key={address.businessId}>
+            <Grid size={{xs: 4, md: 3, lg: 2}} key={address.businessId}>
                 <Card>
                     <CardContent>
                         <Typography component="h3"> {address.firstName} - {address.lastName}</Typography>
@@ -21,7 +21,7 @@ function basketToCards(basket: Address[], removeAction: (address: Address) => vo
                     <CardActions>
                         <Button variant="outlined"
                                 startIcon={<DeleteOutlined/>}
-                                onClick={e => removeAction(address)}>
+                                onClick={() => removeAction(address)}>
                             Supprimer
                         </Button>
                     </CardActions>

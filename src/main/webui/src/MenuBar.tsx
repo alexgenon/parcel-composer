@@ -1,8 +1,8 @@
-import {ApplicationScreens} from "./App";
+import type {ApplicationScreens} from "./App";
 import {AppBar, Box, Button, Toolbar, Typography} from "@mui/material";
 import {LocalShipping} from "@mui/icons-material";
 import React from "react";
-import {Link} from "react-router-dom";
+import {Link} from "react-router";
 
 interface MenuBarProps {
     screens: ApplicationScreens[]

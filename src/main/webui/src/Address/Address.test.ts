@@ -1,7 +1,7 @@
 import {AddressBuilder} from "./Address";
 
 test("Parse normal address",()=> {
-    let address = AddressBuilder.fromString("Stalone Sylvester \n" +
+    const address = AddressBuilder.fromString("Stalone Sylvester \n" +
         "Rue du Musculaire 3\n" +
         "5756 Boxeursnés \n" +
         "slysta@gmail.com\n");
@@ -15,7 +15,7 @@ test("Parse normal address",()=> {
 });
 
 test("Parse address with / postbox ",()=> {
-    let address = AddressBuilder.fromString("Stalone Sylvester \n" +
+    const address = AddressBuilder.fromString("Stalone Sylvester \n" +
         "Rue du Musculaire 3A\n" +
         "5756 Boxeursnés \n" +
         "slysta@gmail.com\n");
@@ -25,13 +25,13 @@ test("Parse address with / postbox ",()=> {
 });
 
 test ("Test Shuffled Address", () => {
-    let testAddressReshuffled: string = `john234-doe_bruss12@gmail2.com
+    const testAddressReshuffled: string = `john234-doe_bruss12@gmail2.com
         Rue de la haute basse-rue,   13
         3459 Charleroi,
         John Doe
         `;
 
-    let address = AddressBuilder.fromString(testAddressReshuffled);
+    const address = AddressBuilder.fromString(testAddressReshuffled);
     expect(address.firstName).toBe('John');
     expect(address.lastName).toBe('Doe');
     expect(address.email).toBe('john234-doe_bruss12@gmail2.com');

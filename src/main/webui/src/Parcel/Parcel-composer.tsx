@@ -9,8 +9,8 @@ import {
     TextField,
     Typography
 } from "@mui/material";
-import Grid from '@mui/material/Unstable_Grid2'
-import {Address, AddressBuilder} from "../Address/Address";
+import Grid from "@mui/material/Grid";
+import {type Address, AddressBuilder} from "../Address/Address";
 import {AddressEditor} from "../Address/AddressEditor";
 import {useAppDispatch, useAppSelector} from "../app/hook";
 import {addParcel, removeParcel, resetBasket, selectBasket} from "./ParcelBasketSlice";
@@ -28,7 +28,7 @@ function ParcelComposer() {
     const [addressToRemove, setAddressToRemove] = useState<Address | undefined>(undefined);
     const parcelBasket: Address[] = useAppSelector(selectBasket);
     const {data: addressBookData, error: fetchAddressBookError} = useGetAllAddressesQuery();
-    let addressBook: Address[] = addressBookData?(addressBookData as Address[]):[];
+    const addressBook: Address[] = addressBookData?(addressBookData as Address[]):[];
     const [addNewAddress] = useAddNewAddressMutation();
     const [deleteAddress] = useDeleteAddressMutation();
     const {data: senderHeader} = useGetSenderHeaderQuery();
@@ -40,7 +40,7 @@ function ParcelComposer() {
 
     function findCandidateAddresses(searchString: string) {
         if (searchString.length >= 2) {
-            let firstLine = searchString.split(/\r\n|\r|\n/)[0].trim().toLowerCase();
+            const firstLine = searchString.split(/\r\n|\r|\n/)[0].trim().toLowerCase();
             setCandidateAddresses(addressBook.filter(a => (a.firstName + a.lastName).toLowerCase().search(firstLine) >= 0));
         } else {
             setCandidateAddresses([]);
@@ -60,15 +60,15 @@ function ParcelComposer() {
     })
 
     const commitBasket = (() => {
-        let exportBlob = ToBpostCSV.exportToBPostCSV(parcelBasket,senderHeader);
+        const exportBlob = ToBpostCSV.exportToBPostCSV(parcelBasket,senderHeader);
         initiateDownload(exportBlob);
         dispatch(resetBasket());
     });
 
     return (<>
-            <Grid container alignItems="flex-start" spacing={2} padding={3}>
-                <Grid xs={12}><Typography variant="h2">Adresse</Typography></Grid>
-                <Grid xs={4}>
+            <Grid container spacing={2} sx={{alignItems: "flex-start", padding: 3}}>
+                <Grid size={12}><Typography variant="h2">Adresse</Typography></Grid>
+                <Grid size={4}>
                     <Stack spacing={1}>
                         <TextField variant="standard"
                                    multiline
@@ -78,19 +78,19 @@ function ParcelComposer() {
                                    onChange={e => updateInputSearchString(e.target.value)}
                                    label="Addresse complète"/>
                         <Button variant="outlined"
-                                onClick={_ => setNewAddress(AddressBuilder.fromString(inputStringAddress))}
+                                onClick={() => setNewAddress(AddressBuilder.fromString(inputStringAddress))}
                         >
                             Extraire Addresse
                         </Button>
                     </Stack>
                 </Grid>
-                <Grid xs={8}>
+                <Grid size={8}>
                     {
                         newAddress ? <AddressEditor address={newAddress}
                                                     buttonText="Sauver et ajouter"
                                                     buttonAction={(a:AddressBuilder) => {
                                                         setInputStringAddress('');
-                                                        let finalAddress = a.build();
+                                                        const finalAddress = a.build();
                                                         dispatch(addParcel(finalAddress));
                                                         addNewAddress(finalAddress);
                                                     }}
@@ -106,13 +106,13 @@ function ParcelComposer() {
                             />
                     }
                 </Grid>
-                <Grid xs={12}>
+                <Grid size={12}>
                     <Basket
                         basket={parcelBasket}
                         removeAction={removeFromBasketAction}
                     />
                 </Grid>
-                <Grid xs={4}>
+                <Grid size={4}>
                     <Button variant="outlined"
                             onClick={commitBasket}
                     >
@@ -124,7 +124,7 @@ function ParcelComposer() {
                 address={addressToRemove}
                 processResponse={confirmed => {
                     if (confirmed) {
-                        let finalAddress = addressToRemove as Address
+                        const finalAddress = addressToRemove as Address
                         deleteAddress(finalAddress.businessId);
                         setCandidateAddresses(candidateAddresses.filter(it => it.businessId !== addressToRemove?.businessId))
                     }
@@ -141,7 +141,7 @@ interface ConfirmRemovalDialogProps {
 }
 
 function ConfirmRemovalDialog({address, processResponse}: ConfirmRemovalDialogProps) {
-    let display: boolean = (address !== undefined);
+    const display: boolean = (address !== undefined);
     const handleCancel = () => {
         processResponse(false);
     };
@@ -176,9 +176,9 @@ export default ParcelComposer
  */
 function initiateDownload(exportBlob: Blob){
     const fileURL = URL.createObjectURL(exportBlob);
-    let alink = document.createElement('a');
-    let n=new Date();
-    let fileSuffix = `${n.getFullYear()}_${to2chars(n.getMonth())}_${to2chars(n.getDay())}_${to2chars(n.getHours())}_${to2chars(n.getMinutes())}`
+    const alink = document.createElement('a');
+    const n=new Date();
+    const fileSuffix = `${n.getFullYear()}_${to2chars(n.getMonth())}_${to2chars(n.getDay())}_${to2chars(n.getHours())}_${to2chars(n.getMinutes())}`
     alink.href = fileURL;
     alink.download = `colis_bpost_${fileSuffix}.csv`;
     alink.click();
