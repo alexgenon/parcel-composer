@@ -4,11 +4,10 @@ import be.aufildemescoutures.parcel_composer.user.UserId
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheCompanion
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheEntity
 import org.jboss.logging.Logger
-import javax.persistence.Entity
-import javax.persistence.OneToOne
+import jakarta.persistence.Entity
+import jakarta.persistence.OneToOne
 
 @Entity
-@kotlinx.serialization.Serializable
 class AddressBook : PanacheEntity() {
     lateinit var userId: String
 

@@ -59,7 +59,7 @@ interface AppLayoutProps {
 function AppLayout({screens}: AppLayoutProps) {
     const {data: me} = useGetMeQuery();
     return (<>
-            <MenuBar screens={screens} loggedInUser={me?.givenName ?? me?.name}/>
+            <MenuBar screens={screens} loggedInUser={me?.givenName ?? me?.name ?? undefined}/>
             <Outlet/>
         </>
     );

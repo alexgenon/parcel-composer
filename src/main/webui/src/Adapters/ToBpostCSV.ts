@@ -27,7 +27,7 @@ export class ToBpostCSV {
             address.postboxLetter + ";" +
             address.postcode + ";" +
             address.city +";" +
-            address.email + ";" +
+            (address.email ?? "") + ";" + // optional: null must not become the text "null"
             ";" + // empty for customer phone number
             senderHeader +
             "2;;" + // weight and reference

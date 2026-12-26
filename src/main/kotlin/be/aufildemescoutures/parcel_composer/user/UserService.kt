@@ -1,6 +1,6 @@
 package be.aufildemescoutures.parcel_composer.user
 
-import javax.enterprise.context.ApplicationScoped
+import jakarta.enterprise.context.ApplicationScoped
 
 
 @ApplicationScoped

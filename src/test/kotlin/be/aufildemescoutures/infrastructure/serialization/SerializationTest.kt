@@ -1,41 +1,35 @@
 package be.aufildemescoutures.infrastructure.serialization
 
 import be.aufildemescoutures.address_book.DummyAddresses
-import be.aufildemescoutures.parcel_composer.address_book.Address
-import kotlinx.serialization.decodeFromString
-import kotlinx.serialization.encodeToString
+import be.aufildemescoutures.parcel_composer.address_book.AddressDto
+import be.aufildemescoutures.parcel_composer.address_book.toDto
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.jsonObject
-import org.jboss.logging.Logger
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.assertAll
+import kotlin.time.Instant
 
 class AddressSerializationTest {
 
-    private val LOG = Logger.getLogger(javaClass)
     @Test
-    fun instantCorrectlySerialized() {
-        val dummyAddress = DummyAddresses.dummyAddress()
-        val serDeserAddress = Json.decodeFromString<Address>(Json.encodeToString(dummyAddress))
+    fun instantIsSerializedAsIso8601() {
+        val dto = DummyAddresses.dummyAddress().toDto().copy(creationTimestamp = Instant.parse("2026-12-20T10:15:30.123Z"))
+        val json = Json.encodeToJsonElement(dto).jsonObject
 
-        assertAll("Serialization then Deserialization did not altered the object", {
-            assertEquals(dummyAddress.originalString,serDeserAddress.originalString)
-            assertEquals(dummyAddress.creationTimestamp?.toEpochMilli(),serDeserAddress.creationTimestamp?.toEpochMilli())
-            assertEquals(dummyAddress.postcode,serDeserAddress.postcode)
-            assertEquals(dummyAddress.businessId,serDeserAddress.businessId)
-        }
-        )
+        assertEquals("2026-12-20T10:15:30.123Z", json["creationTimestamp"]!!.jsonPrimitive.content)
+        assertEquals(dto, Json.decodeFromString<AddressDto>(json.toString()))
     }
 
     @Test
-    fun acceptAddressWithoutInstant() {
-        val dummyAddressJson = Json.encodeToJsonElement(DummyAddresses.dummyAddress2())
-            .jsonObject.minus("creationTimestamp")
-        LOG.debug("Object that will be serialized $dummyAddressJson")
-        val dummyAddress = Json.decodeFromString<Address>(Json.encodeToString(dummyAddressJson))
-        assertEquals(DummyAddresses.dummyAddress2().businessId,dummyAddress.businessId)
-    }
+    fun acceptAddressWithoutOptionalFields() {
+        val json = Json.encodeToJsonElement(DummyAddresses.dummyAddress2().toDto()).jsonObject - "creationTimestamp" - "email"
+        val dto = Json.decodeFromString<AddressDto>(Json.encodeToString(json))
 
+        assertEquals(DummyAddresses.dummyAddress2().businessId, dto.businessId)
+        assertNull(dto.creationTimestamp)
+        assertNull(dto.email)
+    }
 }

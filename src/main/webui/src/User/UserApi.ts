@@ -1,10 +1,8 @@
 import {parcelComposerApi} from "../app/parcelComposerApi";
 
-export interface UserInfo {
-    name?: string
-    givenName?: string
-    email?: string
-}
+import {components} from "../app/api-types";
+
+export type UserInfo = components["schemas"]["UserInfo"]
 
 export const userApi = parcelComposerApi.injectEndpoints({
     endpoints: (builder) => ({

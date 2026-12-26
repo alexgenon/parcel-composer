@@ -1,16 +1,15 @@
 package be.aufildemescoutures.parcel_composer.address_book
 
-import be.aufildemescoutures.parcel_composer.infrastructure.serialization.InstantSerializer
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheCompanion
 import io.quarkus.hibernate.orm.panache.kotlin.PanacheEntityBase
 import org.hibernate.annotations.CreationTimestamp
 import java.time.Instant
-import javax.persistence.Entity
-import javax.persistence.GeneratedValue
-import javax.persistence.Id
-import javax.persistence.ManyToOne
+import jakarta.persistence.Entity
+import jakarta.persistence.GeneratedValue
+import jakarta.persistence.Id
+import jakarta.persistence.ManyToOne
 
-@kotlinx.serialization.Serializable
+/** Persistence model. Not serialized: the API uses [AddressDto]. */
 @Entity
 class Address(): PanacheEntityBase {
     @Id
@@ -29,7 +28,6 @@ class Address(): PanacheEntityBase {
     lateinit var city: String
     var postcode: Int = -1 // Post code is officially defined as 4 digits so Int is safe here
     var email: String? = null
-    @kotlinx.serialization.Serializable(with = InstantSerializer::class)
     @CreationTimestamp
     var creationTimestamp: Instant? = null
 
