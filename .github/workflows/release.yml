@@ -22,7 +22,7 @@ jobs:
       QUARKUS_DATASOURCE_JDBC_URL: jdbc:mariadb://127.0.0.1:3306/test
     services:
       mariadb:
-        image: mariadb:10.11
+        image: mariadb:10.3.32  # same version as production (Synology NAS)
         env:
           MARIADB_DATABASE: test
           MARIADB_USER: quarkus
@@ -31,7 +31,7 @@ jobs:
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
           --health-interval=10s
           --health-timeout=5s
           --health-retries=5

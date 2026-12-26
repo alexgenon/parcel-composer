@@ -29,6 +29,8 @@ dependencies {
     implementation("io.quarkus:quarkus-rest-client-kotlin-serialization")
     implementation("io.quarkus:quarkus-hibernate-orm-panache-kotlin")
     implementation("io.quarkus:quarkus-jdbc-mariadb")
+    // MariaDBLegacyDialect: production runs MariaDB 10.3 (Synology), below the core MariaDBDialect minimum (11.4)
+    implementation("org.hibernate.orm:hibernate-community-dialects")
     implementation("io.quarkus:quarkus-smallrye-health")
     implementation("io.quarkus:quarkus-smallrye-openapi")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
