@@ -11,6 +11,9 @@ export default defineConfig({
             registerType: 'autoUpdate',
             manifest: false, // public/manifest.json is served as-is
             workbox: {
+                // The default (js, css, html) would leave the self-hosted fonts and the logo out of the
+                // offline cache. The ten woff2 files weigh about 116 KB together.
+                globPatterns: ['**/*.{js,css,html,woff2,png,ico}'],
                 clientsClaim: true,
                 skipWaiting: true,
                 // No SPA navigation fallback: navigations must reach the backend, which runs the OIDC

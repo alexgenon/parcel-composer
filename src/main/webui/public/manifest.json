@@ -1,10 +1,10 @@
 {
   "short_name": "Parcel Composer",
-  "name": "Parcel Composer - BPOost parcel management",
+  "name": "Parcel Composer · Atelier 818",
   "icons": [
     {
       "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "sizes": "64x64 48x48 32x32 16x16",
       "type": "image/x-icon"
     },
     {
@@ -25,6 +25,7 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#e50914",
-  "background_color": "#221f1f"
+  "theme_color": "#1B1D22",
+  "background_color": "#F3F5F8",
+  "description": "Préparer les envois Bpost depuis le carnet d'adresses"
 }

@@ -47,6 +47,10 @@ jobs:
             distribution: temurin
             java-version: 25
 
+        # Same charset as production: the mariadb:10.3 image defaults to latin1 (see ci.yml)
+        - name: Use the production charset in the test database
+          run: docker exec ${{ job.services.mariadb.id }} mysql -uroot -proot -e "ALTER DATABASE test CHARACTER SET utf8 COLLATE utf8_general_ci"
+
         - name: Set up Docker Buildx
           uses: docker/setup-buildx-action@v2
 
