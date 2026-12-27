@@ -1,4 +1,4 @@
-import {Address} from "../Address/Address";
+import type {Address} from "../Address/Address";
 import {Typography} from "@mui/material";
 
 interface AddressListProps {
@@ -11,7 +11,7 @@ function AddressList({addresses}: AddressListProps) {
             <Typography variant="h2">Carnet d'addresses</Typography>
             <ul>
                 {addresses.map(address => {
-                    return (<li>{address.lastName} - {address.firstName} ({address.city})</li>);
+                    return (<li key={address.businessId}>{address.lastName} - {address.firstName} ({address.city})</li>);
                 })}
             </ul>
         </>

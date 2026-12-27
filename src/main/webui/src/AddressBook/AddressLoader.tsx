@@ -9,10 +9,10 @@ import {
     Stack,
     Typography
 } from "@mui/material";
-import React, {createRef, RefObject, useState} from "react";
+import React, {type RefObject, useRef, useState} from "react";
 import {useLoadAddressesMutation} from "./AddressLoaderApi";
 
-function getSelectedFile(ref: RefObject<HTMLInputElement>): File | undefined {
+function getSelectedFile(ref: RefObject<HTMLInputElement | null>): File | undefined {
     console.log(ref);
     return ref.current?.files?.[0];
 }
@@ -28,14 +28,14 @@ function AddressLoader() {
         setLegacyFormat(event.target.checked);
     }
 
-    let fileRef = createRef<HTMLInputElement>();
+    const fileRef = useRef<HTMLInputElement>(null);
     const [loadAddresses] = useLoadAddressesMutation();
     const loadFiles = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        let loadingFile = getSelectedFile(fileRef);
+        const loadingFile = getSelectedFile(fileRef);
         if (loadingFile) {
             console.log(`About to load ${loadingFile.name} using ${loadingMode} strategy`)
-            let form = new FormData();
+            const form = new FormData();
             form.append("file", loadingFile);
             form.append("loading_strategy", loadingMode);
             form.append("legacy_format", legacyFormat ? "true" : "false");

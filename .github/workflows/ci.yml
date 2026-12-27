@@ -52,3 +52,9 @@ jobs:
             echo "::error file=src/main/webui/src/app/api-types.ts::Out of date with src/main/openapi/openapi.yaml: run 'npm run gen:api' in src/main/webui and commit the result"
             exit 1
           }
+
+      - name: Lint and test the frontend
+        working-directory: src/main/webui
+        run: |
+          npm run lint
+          npm test

@@ -1,6 +1,6 @@
-import {createSlice, PayloadAction} from "@reduxjs/toolkit";
-import {Address} from "../Address/Address";
-import {RootState} from "../app/store";
+import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
+import type {Address} from "../Address/Address";
+import type {RootState} from "../app/store";
 
 interface ParcelBasketState {
     basket: Address[] // Have to use an Array instead of a Set to benefit from functions like map, filter, ... 🤷‍♀️

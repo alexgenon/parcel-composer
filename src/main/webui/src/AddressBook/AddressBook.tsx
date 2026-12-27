@@ -1,5 +1,5 @@
 import {useGetAllAddressesQuery} from "../Address/AddressApi";
-import {Address} from "../Address/Address";
+import type {Address} from "../Address/Address";
 import AddressList from "./AddressList";
 import AddressLoader from "./AddressLoader";
 import {Divider} from "@mui/material";
@@ -10,7 +10,7 @@ function AddressBook() {
     if (isLoading) {
         return (<div>"Loading addresses"</div>);
     } else if (data) {
-        let addresses: Address[] = data as Address[];
+        const addresses: Address[] = data as Address[];
         return (
             <>
                 <AddressLoader/>

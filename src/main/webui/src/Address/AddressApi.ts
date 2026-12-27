@@ -1,4 +1,4 @@
-import {Address} from "./Address";
+import type {Address} from "./Address";
 import {parcelComposerApi} from "../app/parcelComposerApi";
 
 // noinspection TypeScriptValidateTypes
@@ -7,8 +7,8 @@ const addressApi = parcelComposerApi.injectEndpoints({
         getAllAddresses: builder.query<Address[],void>({
             query: () => 'address-book',
             providesTags: (result) => {
-                let resultSafe =(result?result:[]);
-                return [{ type: 'Address', id: 'LIST' }, ...resultSafe.map(({businessId}) => ({type: 'Address', businessId} as const))]
+                const resultSafe =(result?result:[]);
+                return [{ type: 'Address', id: 'LIST' }, ...resultSafe.map(({businessId}) => ({type: 'Address', id: businessId} as const))]
             }
         }),
         // TODO: Setup optimistic update to cope with no network https://redux-toolkit.js.org/rtk-query/usage/manual-cache-updates
