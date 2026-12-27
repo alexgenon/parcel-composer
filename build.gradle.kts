@@ -15,6 +15,7 @@ val quarkusPlatformArtifactId = project.property("quarkusPlatformArtifactId") as
 val quarkusPlatformVersion = project.property("quarkusPlatformVersion") as String
 
 dependencies {
+    implementation("io.quarkus:quarkus-container-image-docker")
     implementation(enforcedPlatform("${quarkusPlatformGroupId}:${quarkusPlatformArtifactId}:${quarkusPlatformVersion}"))
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json")
     implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.7.1")
@@ -44,7 +45,7 @@ dependencies {
 }
 
 group = "be.aufildemescoutures"
-version = "1.1.0-SNAPSHOT"
+version = "2.0.0-SNAPSHOT"
 
 java {
     toolchain {
